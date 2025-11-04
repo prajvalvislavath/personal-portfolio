@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vislavath Prajval — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f1724; /* dark navy */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent-1:#6ee7b7; /* mint */
+      --accent-2:#60a5fa; /* blue */
+      --glass: rgba(255,255,255,0.03);
+      --radius: 14px;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: 'Poppins',system-ui,Segoe UI,Roboto,Helvetica,Arial;
+      background: linear-gradient(180deg,var(--bg),#071027 120%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+      padding:32px 20px;
+      display:flex;justify-content:center;
+    }
+    .container{width:100%;max-width:var(--max-width)}
+
+    /* Header */
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent-2),var(--accent-1));display:flex;align-items:center;justify-content:center;font-weight:700;color:#06283a}
+    nav a{color:var(--muted);text-decoration:none;margin-left:18px;font-weight:500}
+    nav a:hover{color:var(--accent-2)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:28px;align-items:center;margin-bottom:28px}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:var(--radius);padding:28px;box-shadow:0 6px 24px rgba(2,6,23,0.6)}
+    .hero h1{margin:0;font-size:clamp(24px,4vw,36px)}
+    .tagline{color:var(--muted);margin-top:10px}
+    .cta{margin-top:20px;display:flex;gap:12px}
+    .btn{padding:10px 16px;border-radius:10px;border:0;cursor:pointer;font-weight:600}
+    .btn-primary{background:linear-gradient(90deg,var(--accent-1),var(--accent-2));color:#061827}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--muted)}
+
+    /* Profile */
+    .profile{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+    .avatar{width:220px;height:220px;border-radius:18px;overflow:hidden;border:4px solid rgba(255,255,255,0.04);background:linear-gradient(135deg,var(--accent-2),var(--accent-1));display:flex;align-items:center;justify-content:center}
+    .avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .small-muted{color:var(--muted);font-size:13px}
+
+    /* Sections */
+    section{margin-bottom:22px}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .about p{color:var(--muted);margin:0}
+
+    /* Skills */
+    .skill{margin-bottom:12px}
+    .skill .meta{display:flex;justify-content:space-between;margin-bottom:6px}
+    .bar{height:10px;background:rgba(255,255,255,0.04);border-radius:999px;overflow:hidden}
+    .bar > i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--accent-1),var(--accent-2));}
+
+    /* Services */
+    .service-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .service{padding:16px;border-radius:12px;background:var(--glass);border:1px solid rgba(255,255,255,0.02)}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .project{display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);}
+    .project .meta{padding:14px}
+    .project img{width:100%;height:160px;object-fit:cover}
+    .coming{display:flex;align-items:center;justify-content:center;padding:30px;color:var(--muted)}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:18px}
+    form{display:flex;flex-direction:column;gap:10px}
+    input,textarea{padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+
+    footer{display:flex;justify-content:space-between;align-items:center;padding-top:16px;color:var(--muted);font-size:13px}
+
+    /* responsive */
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr;}
+      .profile{order:-1}
+      .grid-2{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+      .service-grid{grid-template-columns:repeat(2,1fr)}
+      .contact-grid{grid-template-columns:1fr}
+    }
+
+    /* small animations */
+    .fade-up{transform:translateY(8px);opacity:0;animation:fadeUp .6s forwards}
+    @keyframes fadeUp{to{transform:translateY(0);opacity:1}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">VP</div>
+        <div>
+          <div style="font-weight:700">Vislavath Prajval</div>
+          <div class="small-muted">Final-year Computer Science • Web Developer</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="card fade-up">
+          <h1>Hi — I’m <span style="color:var(--accent-2)">Vislavath Prajval</span></h1>
+          <div class="tagline">Aspiring Web Developer • Building polished, responsive websites</div>
+
+          <div style="margin-top:18px;display:flex;gap:14px;flex-wrap:wrap">
+            <button class="btn btn-primary">Download CV</button>
+            <a href="#contact" class="btn btn-ghost">Hire Me</a>
+          </div>
+
+          <div style="margin-top:22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+            <div class="card" style="background:transparent;padding:12px"> 
+              <div style="font-size:13px;color:var(--muted)">Education</div>
+              <div style="font-weight:600">B.Tech (IT), GNITC</div>
+            </div>
+            <div class="card" style="background:transparent;padding:12px">
+              <div style="font-size:13px;color:var(--muted)">Location</div>
+              <div style="font-weight:600">Telangana, India</div>
+            </div>
+            <div class="card" style="background:transparent;padding:12px">
+              <div style="font-size:13px;color:var(--muted)">Availability</div>
+              <div style="font-weight:600">Open to freelance opportunities</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card profile fade-up">
+          <div class="avatar">
+            <!-- Replace the src with your profile image path -->
+            <img src="PRJ PASSPORT SIZE PHOTO.png" alt="Profile">
+          </div>
+          <div style="font-weight:600">Vislavath Prajval</div>
+          <div class="small-muted">Final-year Computer Science | Web Developer</div>
+          <div style="display:flex;gap:8px;margin-top:6px">
+            <a href="#projects" style="text-decoration:none" class="small-muted">Projects</a>
+            <span class="small-muted">•</span>
+            <a href="https://github.com/prajvalvislavath/" target="_blank" style="text-decoration:none" class="small-muted">GitHub</a>
+          </div>
+        </aside>
+      </section>
+
+      <section id="about" class="card about fade-up">
+        <h2>About</h2>
+        <div class="grid-2" style="margin-top:12px">
+          <div>
+            <p>I have the ability to adapt to any environment, enjoy taking on challenges, and communicate effectively with clients. I work well under pressure while maintaining a calm and focused mindset.</p>
+            <div style="margin-top:12px">
+              <strong>Education</strong>
+              <ul style="color:var(--muted);margin-top:8px">
+                <li>Telangana State Model School — 97% (Schooling)</li>
+                <li>Sidhartha Junior College — 87% (Intermediate)</li>
+                <li>Guru Nanak Institutions Technical Campus — B.Tech (CSE), Final Year — 80% (overall)</li>
+              </ul>
+            </div>
+          </div>
+          <div>
+            <div style="background:var(--card);padding:12px;border-radius:12px">
+              <h4 style="margin:0 0 8px 0">Quick Facts</h4>
+              <div style="color:var(--muted);font-size:14px">No formal work experience yet — actively building projects and improving full-stack web development skills.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="skills" class="card fade-up">
+        <h2>Skills</h2>
+        <div style="margin-top:12px">
+          <div class="skill">
+            <div class="meta"><span>C / C++</span><span>80%</span></div>
+            <div class="bar"><i style="width:80%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="meta"><span>Java & Java DSA</span><span>75%</span></div>
+            <div class="bar"><i style="width:75%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="meta"><span>HTML & CSS</span><span>85%</span></div>
+            <div class="bar"><i style="width:85%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="meta"><span>Django</span><span>60%</span></div>
+            <div class="bar"><i style="width:60%"></i></div>
+          </div>
+          <div class="skill">
+            <div class="meta"><span>Git & GitHub</span><span>70%</span></div>
+            <div class="bar"><i style="width:70%"></i></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="services" class="card fade-up">
+        <h2>Services</h2>
+        <div class="service-grid" style="margin-top:12px">
+          <div class="service">
+            <h4 style="margin:0 0 8px 0">Web Development</h4>
+            <div class="small-muted">Responsive front-end development using HTML & CSS and backend integration with Django. Focus on clean UI, mobile-first layouts, and performance.</div>
+          </div>
+          <div class="service">
+            <h4 style="margin:0 0 8px 0">API Integration</h4>
+            <div class="small-muted">Building and consuming REST APIs for data-driven web apps.</div>
+          </div>
+          <div class="service">
+            <h4 style="margin:0 0 8px 0">Version Control</h4>
+            <div class="small-muted">Git workflow, repository management and collaboration via GitHub.</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="projects" class="card fade-up">
+        <h2>Projects</h2>
+        <div class="projects" style="margin-top:12px">
+          <article class="project">
+            <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Amazon clone screenshot">
+            <div class="meta">
+              <h3 style="margin:0">Amazon Clone</h3>
+              <p style="color:var(--muted);margin-top:6px">A front-end replica of an e-commerce interface built with HTML and CSS, focused on layout fidelity and responsiveness. (Ongoing enhancements planned)</p>
+              <div style="margin-top:8px;display:flex;gap:8px">
+                <a href="#" class="btn btn-ghost" style="font-size:13px;padding:8px 12px">View Code</a>
+                <a href="#" class="btn btn-primary" style="font-size:13px;padding:8px 12px">Live Demo</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project">
+            <div class="coming">More projects coming soon — currently building additional web apps & Django projects.</div>
+          </article>
+        </div>
+      </section>
+
+      <section id="contact" class="card fade-up">
+        <h2>Contact</h2>
+        <div class="contact-grid" style="margin-top:12px">
+          <div>
+            <p class="small-muted">I’m open to freelance work and collaborations. Reach out via phone or email — or send a message using the form.</p>
+            <div style="margin-top:12px">
+              <div style="font-weight:600">Email</div>
+              <div class="small-muted">prajvalofficial01@gmail.com</div>
+              <div style="height:10px"></div>
+              <div style="font-weight:600">Phone</div>
+              <div class="small-muted">+91 7981862171</div>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:10px">
+              <a href="https://github.com/" target="_blank" class="small-muted">GitHub</a>
+              <span class="small-muted">•</span>
+              <a href="#" class="small-muted">LinkedIn</a>
+            </div>
+          </div>
+
+          <div>
+            <form onsubmit="event.preventDefault(); alert('Message sent! (demo)')">
+              <input type="text" placeholder="Your name" required>
+              <input type="email" placeholder="Your email" required>
+              <textarea rows="6" placeholder="Message" required></textarea>
+              <button class="btn btn-primary" type="submit">Send Message</button>
+            </form>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Vislavath Prajval</div>
+      <div class="small-muted">Designed with care • Modern portfolio template</div>
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // Simple reveal animation on load
+    window.addEventListener('load', ()=>{
+      document.querySelectorAll('.fade-up').forEach((el,i)=>{
+        el.style.animationDelay = (i*0.08)+'s';
+      });
+    });
+  </script>
+</body>
+</html>
